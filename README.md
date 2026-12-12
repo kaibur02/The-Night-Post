@@ -24,6 +24,10 @@ He has another job in mind. Somewhere among the houses of Port Merrow are three 
 
 ## Take the long way home
 
+<img src="docs/screenshots/gameplay.gif" width="100%" alt="Gameplay: the camera sweeps over Port Merrow at sunset, then Kit walks along a lantern-lit pier past moored boats">
+
+<sub>Real gameplay, recorded from the portable build with <code>tools/record-demo.mjs</code>. The opening flyover is sped up 2.5×, the walk 1.6×.</sub>
+
 Follow the smell of bread or head out towards the light. The footbridges loop back on themselves, the neighbours remember you and there’s time to stop at the water’s edge. The ferry runs on story time.
 
 <table>
@@ -48,6 +52,20 @@ There’s **one ending**. How much you understand about the people at the table 
 ### Listen to the harbour
 
 Seven original pieces of music follow the island from sunset to morning. A familiar tune passes between piano, strings and bells. In the quieter stretches, listen for the gulls, the creak of the boards and the paper in Kit’s bag.
+
+## Why it matters
+
+Most games about loss are about the moment it happens. This one is about the gentler work that comes after: a
+grown daughter, a father after a stroke, and a town full of people who kept the small things you forgot. It is
+short, kind, and made to be finished in one evening, which makes it a good game to hand to someone who doesn't
+usually play games, or to someone who is going through it.
+
+## Why open source
+
+Everything in Port Merrow, from the town and the characters to the light on the water, is generated in code with
+Three.js and custom shaders, and the score was composed and rendered for the game. That makes it a complete,
+readable example of how to build a small narrative game for the web and package it for Linux and Windows. Fork it,
+learn from it, or use it as a starting point for a story of your own.
 
 ## Before you sail
 
@@ -95,3 +113,13 @@ npm run build
 See the [build guide](BUILD.md) for packaging and tests, or read the [third-party notices](THIRD-PARTY.txt).
 
 </details>
+
+## Maintenance
+
+The Night Post is actively maintained: bug reports and accessibility feedback are welcome, and fixes ship as new
+releases.
+
+## License
+
+[MIT](LICENSE) for the code, story and music. Third-party libraries and fonts keep their own licences; see
+[THIRD-PARTY.txt](THIRD-PARTY.txt).
