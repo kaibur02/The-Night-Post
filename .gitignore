@@ -1,0 +1,12 @@
+# Local dependencies and generated game bundles
+node_modules/
+The Night Post.html
+test.html
+Releases/
+*.zip
+*.log
+.env
+.env.*
+__pycache__/
+.DS_Store
+Thumbs.db

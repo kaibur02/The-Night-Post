@@ -1,0 +1,36 @@
+THE NIGHT POST
+An evening in Port Merrow
+
+Choose one version. Each works offline. No login, network connection or paid software is required.
+
+LINUX x86-64
+Extract the entire ZIP to a local folder. Launch TheNightPost.
+If your archive manager removed the executable flag, open a terminal in the extracted folder and run
+    chmod +x TheNightPost
+    ./TheNightPost
+
+WINDOWS x64
+Extract the entire ZIP. Open TheNightPost.exe. Keep all the other files beside it.
+This is an independent unsigned build.
+
+PORTABLE
+Extract the ZIP. Open The Night Post.html in a current desktop version of Chrome, Chromium, Edge or Firefox with hardware acceleration and WebGL 2 enabled. Use this version if your desktop environment cannot launch the bundled application.
+
+PLAY
+W A S D          Move
+Mouse            Look around. If your pointer is free, click the scene or drag to look.
+Arrow keys       Look around without the mouse
+Shift            Run
+E / Space        Interact, continue text
+Click            Interact, choose, turn a page
+M / Tab          Open or close the satchel
+Mouse wheel      Change camera distance
+P / Esc          Pause or return
+F                Fullscreen
+Alt + F4         Close the desktop window
+
+Settings include music, environmental sound, camera speed, reduced camera movement, inverted vertical look, reading size and resolution limit. Headphones recommended.
+
+There is no timer. Take your time. Progress saves automatically while exploring and after encounters. Closing midway through a conversation or scene returns you to the previous checkpoint. After the ending, Continue lets you revisit the world before the final passage.
+
+Saves belong to this device and version. Browser saves depend on local storage. Use the same browser, profile and file location, and avoid private browsing if you want to resume. A new passage replaces the earlier save after the opening.
