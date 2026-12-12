@@ -28,8 +28,8 @@ function gain(to, n = 1) {
 }
 export function initSound() {
   if (c) {
-    c.resume();
-    return;
+    if (c.state === "suspended") c.resume();
+    return c;
   }
   c = new AudioContext();
   c.resume();
@@ -64,6 +64,7 @@ export function initSound() {
     pan.connect(waves[j]);
     n.start();
   }
+  return c;
 }
 export function audioPause(p) {
   if (c) {
@@ -71,9 +72,10 @@ export function audioPause(p) {
     else c.resume();
   }
 }
-export function levels(m, s) {
+export function levels(m, s, immediate = false) {
   if (!c) return;
-  music.gain.setTargetAtTime(m * 0.78, c.currentTime, 0.1);
+  if (immediate) music.gain.setValueAtTime(m * 0.78, c.currentTime);
+  else music.gain.setTargetAtTime(m * 0.78, c.currentTime, 0.035);
   bus.gain.setTargetAtTime(s, c.currentTime, 0.1);
 }
 export function score(id, fade = 2) {

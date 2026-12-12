@@ -23,6 +23,19 @@ export function buttons(el, handler) {
 }
 export const button = (id, txt, cls = "") =>
   '<button class="' + cls + '" data-id="' + id + '">' + txt + "</button>";
+export function musicButton(muted, running) {
+  const control = $("menu-music");
+  if (!control) return;
+  const action = muted ? "Unmute" : running ? "Mute" : "Play";
+  const waves =
+    action === "Mute"
+      ? '<path d="M15.5 8a5.7 5.7 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14"/>'
+      : action === "Unmute"
+        ? '<path d="m16 9 6 6m0-6-6 6"/>'
+        : '<path d="M16 8v8l6-4Z"/>';
+  control.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z"/>${waves}</svg>${action} music`;
+  control.title = action + " main menu music";
+}
 export function title(can, reset) {
   const el = body(
     "menu",
@@ -30,7 +43,7 @@ export function title(can, reset) {
  <div class="sigil">${birdIcon}<small>PORT &nbsp; MERROW</small></div>
  <h1>The Night<br><i>Post</i></h1>
  <nav>${can ? button("continue", "Continue", "prime") : ""}${button("begin", can ? "New passage" : "Begin", can ? "" : "prime")}${button("options", "Settings")}${button("help", "Controls")}</nav>
- </div><div class="advice"><span>Headphones recommended</span>${button("screen", "⛶ &nbsp; Fullscreen")}</div></div>`,
+ </div><button id="menu-music" data-id="music"></button><div class="advice"><span>Headphones recommended</span>${button("screen", "⛶ &nbsp; Fullscreen")}</div></div>`,
   );
   buttons(el, reset);
 }

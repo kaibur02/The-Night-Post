@@ -54,7 +54,19 @@ import {
 } from "./cinema.js";
 import { people, story, intro, total, resolveFinal, sideKeys, trio } from "./story.js";
 import { Toy, birdIcon } from "./play.js";
-import { body, buttons, button, $, card, controls, title, options, read, journal } from "./ui.js";
+import {
+  body,
+  buttons,
+  button,
+  $,
+  card,
+  controls,
+  title,
+  musicButton,
+  options,
+  read,
+  journal,
+} from "./ui.js";
 import { initSound, score, sfx, bell, ambience, levels, audioPause } from "./sound.js";
 const CONFIG = "merrow.prefs.13",
   SAVE = "merrow.route.13";
@@ -78,6 +90,7 @@ function keep(k, x) {
 }
 let cfg = {
   music: 0.74,
+  menuMuted: false,
   sound: 0.79,
   quality: 1,
   look: 0.84,
@@ -130,14 +143,31 @@ const wrap = (t) => Math.atan2(Math.sin(t), Math.cos(t));
 let shotTime = 0;
 function restoreCfg() {
   resize(cfg.quality);
-  levels(cfg.music, cfg.sound);
+  applyLevels(mode === "title");
   document.documentElement.style.setProperty("--read", [1, 1.14, 1.27][cfg.font]);
   keep(CONFIG, cfg);
 }
-function setupAudio() {
-  initSound();
-  levels(cfg.music, cfg.sound);
+let audioContext;
+function applyLevels(onTitle, immediate = false) {
+  // Keep the title toggle independent of the in-game mix.
+  levels(onTitle && cfg.menuMuted ? 0 : cfg.music, onTitle ? 0 : cfg.sound, immediate);
 }
+function showMusicState() {
+  if (mode === "title") musicButton(cfg.menuMuted || !cfg.music, audioContext?.state === "running");
+}
+function setupAudio(onTitle = false) {
+  const first = !audioContext;
+  audioContext = initSound();
+  if (first) audioContext.addEventListener("statechange", showMusicState);
+  applyLevels(onTitle, first);
+}
+function unlockTitle(event) {
+  // A portable browser may defer playback until a user gesture.
+  if (mode === "title" && audioContext?.state === "suspended" && !event.target.closest?.("#menu-music"))
+    audioContext.resume();
+}
+addEventListener("pointerdown", unlockTitle);
+addEventListener("keydown", unlockTitle);
 function save() {
   if (f.sent || !f.started || f.ended || mode === "title") return;
   let data = {
@@ -200,8 +230,10 @@ function openTitle() {
   kit.root.position.set(0, Y + 0.028, 71);
   kit.angle = PI;
   kit.pace = 0;
-  score(null);
+  setupAudio(true);
+  score("harbour", 1.4);
   title(!!fetchSave(), command);
+  showMusicState();
 }
 function start(data) {
   setupAudio();
@@ -238,6 +270,15 @@ function start(data) {
 }
 function command(id) {
   switch (id) {
+    case "music": {
+      const playing = cfg.music > 0 && !cfg.menuMuted && audioContext.state === "running";
+      cfg.menuMuted = playing;
+      if (!cfg.music) cfg.music = 0.74;
+      keep(CONFIG, cfg);
+      setupAudio(true);
+      showMusicState();
+      break;
+    }
     case "begin":
       if (fetchSave()) {
         menu = "check";
@@ -282,6 +323,7 @@ function command(id) {
     case "back":
       if (mode === "title") {
         title(!!fetchSave(), command);
+        showMusicState();
         menu = "";
       } else pause();
       break;

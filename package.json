@@ -1,10 +1,10 @@
 {
   "name": "the-night-post",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Port Merrow, one last collection",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs --test && node tools/test.mjs && bash tools/input.sh && bash tools/nav.sh"
+    "test": "node build.mjs --test && node tools/test.mjs && bash tools/input.sh && bash tools/nav.sh && node tools/menu-audio.mjs"
   },
   "keywords": [],
   "author": "",

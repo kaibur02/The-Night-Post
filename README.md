@@ -67,6 +67,8 @@ Seven original pieces of music follow the island from sunset to morning. A famil
 
 ---
 
+**[Version 1.1](https://github.com/kaibur02/The-Night-Post/releases/tag/v1.1.0)** · The main menu now plays the opening theme and remembers your mute setting.
+
 ## Version 1 · Production notes
 
 **[Version 1](https://github.com/kaibur02/The-Night-Post/releases/tag/v1.0.0) was made in one try by GPT 6.3 Astra on high effort.** The creator reported that the first try used **63% of the five-hour limit** and **90% of the weekly limit**.

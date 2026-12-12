@@ -21,6 +21,7 @@ app.whenReady().then(() => {
     show: false,
     icon: path.join(__dirname, "night.png"),
     webPreferences: {
+      autoplayPolicy: "no-user-gesture-required",
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,

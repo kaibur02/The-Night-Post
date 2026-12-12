@@ -225,6 +225,33 @@ h1 i {
   font-style: normal;
   font-size: 0.71em;
 }
+#menu-music {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  gap: 0.78em;
+  padding: 0.85em 1.25em;
+  font: 700 0.76em dm-sans, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: #0a1c2bbd;
+  border: 1px solid #ffe2ac63;
+  border-radius: 3em;
+}
+#menu-music svg {
+  width: 1.49em;
+  height: 1.49em;
+  stroke: var(--gold);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+#menu-music:hover {
+  background: #0a1c2be8;
+}
 .advice {
   position: absolute;
   bottom: 4.3%;
